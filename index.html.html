@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Home - Sarita (Clickable Navbar)</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #fff;
+    color: #222;
+  }
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 100vh;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    padding: 0 40px;
+  }
+  
+  /* Navbar kanan atas */
+  .navbar {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    display: flex;
+    gap: 40px;
+    z-index: 1000;
+  }
+  .navbar a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    padding: 10px 10px;
+    transition: color 0.3s ease;
+  }
+  .navbar a:hover {
+    color: #f59d1f;
+  }
+
+
+  /* Bagian kiri teks */
+  .left-text {
+    max-width: 500px;
+  }
+  .left-text h2 {
+    color: #f59d1f;
+    font-weight: 800;
+    font-size: 20px;
+    margin: 0 0 10px;
+    letter-spacing: 1.5px;
+  }
+  .left-text h1 {
+    font-size: 46px;
+    margin: 0 0 15px;
+    font-weight: 900;
+  }
+  .left-text h1 span {
+    color: #f59d1f;
+    font-weight: 900;
+    -webkit-text-stroke: 1.3px #f59d1f;
+    -webkit-text-fill-color: transparent;
+  }
+  .left-text .subtitle {
+    background: #f59d1f;
+    padding: 5px 14px;
+    font-size: 12px;
+    margin: 0 0 10px;
+    width: fit-content;
+    font-weight: 700;
+    color: #111;
+  }
+  .left-text .highlight {
+    background: #111;
+    color: #f59d1f;
+    padding: 5px 18px;
+    margin-bottom: 25px;
+    display: inline-block;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+  }
+  .left-text p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 35px;
+  }
+  .btn-more {
+    background: #111;
+    padding: 12px 26px;
+    color: #fff;
+    border-radius: 25px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(245,157,31,0.5);
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+  .btn-more:hover {
+    background: #f59d1f;
+    color: #111;
+  }
+
+  /* Foto lingkaran tengah */
+  .photo-circle {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background-image: url('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=634&q=80');
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  /* Garis kurva dan tombol social media kanan bawah */
+  .social-wrapper {
+    position: fixed;
+    bottom: 60px;
+    right: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 999;
+  }
+  .social-curve {
+    width: 150px;
+    height: 150px;
+    border: 2px solid #f59d1f;
+    border-radius: 50% 50% 0 0;
+    border-bottom: none;
+    position: relative;
+    margin-bottom: 25px;
+  }
+  .social-curve::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: #f59d1f;
+    border-radius: 50%;
+    position: absolute;
+    top: -8px;
+    left: 10px;
+  }
+  .social-curve::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    background: #f59d1f;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -8px;
+    right: 10px;
+  }
+
+  .social-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: absolute;
+    top: 5px;
+    right: 10px;
+  }
+
+  .social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: #111;
+    border-radius: 50%;
+    color: #f59d1f;
+    text-decoration: none;
+    font-size: 20px;
+    box-shadow: 0 4px 8px rgba(245,157,31,0.5);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .social-icons a:hover {
+    background: #f59d1f;
+    color: #111;
+  }
+</style>
+<!-- Link FontAwesome untuk icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Navbar kanan atas -->
+  <nav class="navbar">
+    <a href="#" title="Home">HOME</a>
+    <a href="Profile.html" title="Profile">PROFILE</a>
+    <a href="Works.html" title="Work">WORK</a>
+    <a href="Blog.html" title="Blog">BLOG</a>
+    <a href="Contact.html" title="Contact">CONTACT</a>
+  </nav>
+
+  <div class="container">
+    <!-- Teks kiri -->
+    <div class="left-text">
+      <h2>Hii...</h2>
+      <h1>I'M <span>JASON MARCELINO</span></h1>
+      <div class="subtitle">I'm a Gym Enthusiast &amp; Health Express&nbsp;      </div>
+      <button class="btn-more" onclick="alert('More About Me clicked!')">Explore&nbsp;</button>
+    </div>
+
+    <!-- Foto tengah -->
+    <img src="WhatsApp Image 2025-10-12 at 17.52.54.jpeg" height="469" alt=""/>
+    <div></div>
+
+    <!-- Social media kanan bawah -->
+    <div class="social-wrapper">
+      <div class="social-curve"></div>
+      <div class="social-icons">
+        <a href="https://api.whatsapp.com/send/?phone=+6289602216707&text&type=phone_number&app_absent=0&wame_ctl=1" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/jeyzen9?igsh=eTh3b2oyOG5xZXZp" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://vt.tiktok.com/ZSUcLGvBu/" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="mailto:jasonocon937@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
